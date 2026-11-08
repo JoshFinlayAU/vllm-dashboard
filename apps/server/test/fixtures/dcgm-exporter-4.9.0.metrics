@@ -1,0 +1,38 @@
+# Hand-written. Family names, types and HELP come from etc/default-counters.csv at dcgm-exporter
+# tag 4.9.0, and the label set and order from internal/pkg/rendermetrics/render_metrics.go.
+# HELP DCGM_FI_DEV_SM_CLOCK_HERTZ SM clock frequency in hertz.
+# TYPE DCGM_FI_DEV_SM_CLOCK_HERTZ gauge
+DCGM_FI_DEV_SM_CLOCK_HERTZ{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 1.95e+09
+DCGM_FI_DEV_SM_CLOCK_HERTZ{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 1.95e+09
+# HELP DCGM_FI_DEV_MEMORY_TEMP_CELSIUS Memory temperature (in C).
+# TYPE DCGM_FI_DEV_MEMORY_TEMP_CELSIUS gauge
+DCGM_FI_DEV_MEMORY_TEMP_CELSIUS{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 58
+DCGM_FI_DEV_MEMORY_TEMP_CELSIUS{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 55
+# HELP DCGM_FI_DEV_GPU_TEMP_CELSIUS GPU temperature (in C).
+# TYPE DCGM_FI_DEV_GPU_TEMP_CELSIUS gauge
+DCGM_FI_DEV_GPU_TEMP_CELSIUS{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 61
+DCGM_FI_DEV_GPU_TEMP_CELSIUS{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 57
+# HELP DCGM_FI_DEV_BOARD_POWER_WATTS Power draw (in W).
+# TYPE DCGM_FI_DEV_BOARD_POWER_WATTS gauge
+DCGM_FI_DEV_BOARD_POWER_WATTS{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 212.5
+DCGM_FI_DEV_BOARD_POWER_WATTS{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 87.25
+# HELP DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL GPU energy consumed since the driver was reloaded in joules.
+# TYPE DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL counter
+DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 4.2e+07
+DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 1.1e+07
+# HELP DCGM_FI_DEV_GPU_UTIL_RATIO GPU utilization as a ratio.
+# TYPE DCGM_FI_DEV_GPU_UTIL_RATIO gauge
+DCGM_FI_DEV_GPU_UTIL_RATIO{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 0.93
+DCGM_FI_DEV_GPU_UTIL_RATIO{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 0
+# HELP DCGM_FI_DEV_MEMORY_UTIL_RATIO Memory utilization as a ratio.
+# TYPE DCGM_FI_DEV_MEMORY_UTIL_RATIO gauge
+DCGM_FI_DEV_MEMORY_UTIL_RATIO{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 0.41
+DCGM_FI_DEV_MEMORY_UTIL_RATIO{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 0
+# HELP DCGM_FI_DEV_FB_CAPACITY_BYTES Total framebuffer capacity in bytes.
+# TYPE DCGM_FI_DEV_FB_CAPACITY_BYTES gauge
+DCGM_FI_DEV_FB_CAPACITY_BYTES{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 5.1e+10
+DCGM_FI_DEV_FB_CAPACITY_BYTES{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 5.1e+10
+# HELP DCGM_FI_DEV_FB_USED_BYTES Used framebuffer memory in bytes.
+# TYPE DCGM_FI_DEV_FB_USED_BYTES gauge
+DCGM_FI_DEV_FB_USED_BYTES{gpu="0",UUID="GPU-00000000-0000-0000-0000-000000000000",pci_bus_id="00000000:01:00.0",device="nvidia0",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 4.4e+10
+DCGM_FI_DEV_FB_USED_BYTES{gpu="1",UUID="GPU-11111111-1111-1111-1111-111111111111",pci_bus_id="00000000:02:00.0",device="nvidia1",modelName="NVIDIA RTX A6000",hostname="vllm-host"} 1e+09

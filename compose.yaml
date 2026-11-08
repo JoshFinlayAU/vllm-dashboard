@@ -1,0 +1,83 @@
+name: vllm-dashboard
+
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    # So that it can reach vLLM on the host's loopback and take the port clients already use.
+    # Every port it opens is on the host, so PROXY_HOST and DASHBOARD_HOST decide who can reach it.
+    network_mode: host
+    environment:
+      VLLM_BASE_URL: ${VLLM_BASE_URL:-http://127.0.0.1:8001}
+      VLLM_MODEL_ROUTES: ${VLLM_MODEL_ROUTES:-}
+      DCGM_EXPORTER_URL: ${DCGM_EXPORTER_URL:-http://127.0.0.1:${DCGM_HOST_PORT:-19400}}
+      DATABASE_URL: postgres://vllm_dashboard:${POSTGRES_PASSWORD:-}@127.0.0.1:${POSTGRES_HOST_PORT:-15432}/vllm_dashboard
+      PROXY_HOST: ${PROXY_HOST:-127.0.0.1}
+      PROXY_PORT: ${PROXY_PORT:-8000}
+      DASHBOARD_HOST: ${DASHBOARD_HOST:-127.0.0.1}
+      DASHBOARD_PORT: ${DASHBOARD_PORT:-8003}
+      TRUST_CLOUDFLARE_HEADERS: ${TRUST_CLOUDFLARE_HEADERS:-false}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      KEY_HMAC_SECRET: ${KEY_HMAC_SECRET:-}
+      PROXY_AUTH_MODE: ${PROXY_AUTH_MODE:-passthrough}
+      VLLM_UPSTREAM_API_KEY: ${VLLM_UPSTREAM_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "const h = process.env.DASHBOARD_HOST; fetch('http://' + (h.includes(':') ? '[' + h + ']' : h) + ':' + process.env.DASHBOARD_PORT + '/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+
+  postgres:
+    image: postgres:18.6-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vllm_dashboard
+      POSTGRES_DB: vllm_dashboard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports:
+      - 127.0.0.1:${POSTGRES_HOST_PORT:-15432}:5432
+    volumes:
+      # The postgres 18 image keeps data under /var/lib/postgresql/18/docker.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP, because the socket answers during first-boot init, before the real server starts.
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, vllm_dashboard, -d, vllm_dashboard]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  dcgm-exporter:
+    image: nvidia/dcgm-exporter:4.7.0-4.9.0
+    restart: unless-stopped
+    gpus: all
+    cap_add:
+      - SYS_ADMIN
+    ports:
+      - 127.0.0.1:${DCGM_HOST_PORT:-19400}:9400
+
+  # Started only with --profile tunnel. The tunnel is remotely managed, so its public hostname is set
+  # in Cloudflare and must point at http://127.0.0.1:DASHBOARD_PORT alone, never at the proxy port.
+  cloudflared:
+    image: cloudflare/cloudflared:2026.10.7
+    profiles: [tunnel]
+    restart: unless-stopped
+    network_mode: host
+    command: [tunnel, --no-autoupdate, run]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

@@ -1,0 +1,22 @@
+name: vllm-dashboard-dev
+
+services:
+  postgres:
+    image: postgres:18.6-bookworm
+    environment:
+      POSTGRES_USER: vllm_dashboard
+      POSTGRES_DB: vllm_dashboard
+      POSTGRES_PASSWORD: dev
+    ports:
+      - 127.0.0.1:${POSTGRES_DEV_PORT:-5432}:5432
+    volumes:
+      - postgres-dev-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP, because the socket answers during first-boot init, before the real server starts.
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, vllm_dashboard, -d, vllm_dashboard]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres-dev-data:

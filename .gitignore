@@ -1,0 +1,55 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+.eslintcache
+
+# Secrets and local configuration. Only the example is shared.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Database dumps and backups
+*.dump
+*.sql.gz
+*.pgdump
+backups/
+
+# Test and browser output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.png.tmp
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Scratch space
+tmp/
+scratch/
+
+# Workspace tooling, never part of the project
+.aisandbox/
+.claude/
+
+# Private workspace files, kept out of this repository
+memory/
+skills/
+.sandbox.toml
+CLAUDE.md
+docs/cutover.md
